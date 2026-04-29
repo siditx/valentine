@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>Valentine App</title>
+  </head>
+  <body>
+    <div id="hearts-container" class="hearts-container"></div>
+    <div id="mailbox" class="screen active">
+      <p>New Valentine Message</p>
+      <img
+        class="mailbox-img"
+        src="assets/mailbox.png"
+        onclick="goTo('letter')"
+      />
+    </div>
+
+    <div id="letter" class="screen">
+      <img
+        id="letter-img"
+        class="letter-img"
+        src="assets/letter.png"
+        onclick="showMessage()"
+      />
+
+      <div id="valentine-content" class="content-wrapper" style="display: none">
+        <div id="message-text" class="cute-text"></div>
+      </div>
+
+      <div id="uncertain" class="content-wrapper" style="display: none">
+        <p class="cute-text visible">Are you absolutely sure?</p>
+        <img src="assets/hello-kity-no.png" class="result-img" />
+      </div>
+
+      <div id="btn-group" class="btn-group" style="display: none">
+        <button id="yes-btn" onclick="celebrate()">Yes</button>
+        <button
+          id="no-btn"
+          onmouseover="moveButton()"
+          onclick="checkCertainty()"
+        >
+          No
+        </button>
+      </div>
+
+      <div id="celebration" class="content-wrapper" style="display: none">
+        <p class="cute-text visible">Yay! See you soon!</p>
+        <img src="assets/cats-siting.png" class="result-img" />
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>

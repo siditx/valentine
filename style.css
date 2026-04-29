@@ -1,0 +1,108 @@
+body {
+    margin: 0;
+    font-family: 'Tangerine', cursive;
+    font-size: 35px;
+    font-weight: 700;
+    background-color: #fffafa;
+    overflow: hidden; 
+}
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none; 
+    overflow: hidden;
+}
+
+.heart-fall {
+    position: absolute;
+    top: -50px; 
+    width: 80px; 
+    height: auto;
+    opacity: 0.7;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+.screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.cute-text {
+    font-size: 45px;
+    color: #090808;
+    margin-top: 10px;
+    padding: 0 20px;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    max-width: 80%;
+}
+
+.cute-text.visible {
+    opacity: 1;
+}
+.content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+.mailbox-img, .letter-img {
+    width: 200px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.mailbox-img:hover, .letter-img:hover {
+    transform: scale(1.1);
+}
+.btn-group {
+    margin-top: 30px;
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    width: 100%;
+    position: relative;
+    z-index: 10;
+}
+
+#yes-btn, #no-btn {
+    font-family: 'Tangerine', cursive;
+    font-size: 35px;
+    font-weight: 700;
+    padding: 5px 25px;
+    border-radius: 15px;
+    cursor: pointer;
+    border: 2px solid #d32f2f;
+}
+
+#yes-btn {
+    background-color: #d32f2f;
+    color: white;
+}
+
+#no-btn {
+    transition: none; 
+}
+
+.result-img {
+    width: 200px;
+    border-radius: 15px;
+}
